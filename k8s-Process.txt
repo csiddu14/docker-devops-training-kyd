@@ -1,0 +1,259 @@
+C:\Users\Administrator\cts-springboot-validation-Exceptions>minikube start
+* minikube v1.37.0 on Microsoft Windows 10 Enterprise Evaluation 10.0.19045.6159 Build 19045.6159
+E1110 11:41:53.842558   15652 start.go:829] api.Load failed for minikube: filestore "minikube": Docker machine "minikube" does not exist. Use "docker-machine ls" to list machines. Use "docker-machine create" to add a new one.
+* Using the docker driver based on existing profile
+* Starting "minikube" primary control-plane node in "minikube" cluster
+* Pulling base image v0.0.48 ...
+* Creating docker container (CPUs=2, Memory=4000MB) ...
+! Failing to connect to https://registry.k8s.io/ from inside the minikube container
+* To pull new external images, you may need to configure a proxy: https://minikube.sigs.k8s.io/docs/reference/networking/proxy/
+* Preparing Kubernetes v1.34.0 on Docker 28.4.0 ...
+* Configuring bridge CNI (Container Networking Interface) ...
+* Verifying Kubernetes components...
+  - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+* Enabled addons: storage-provisioner, default-storageclass
+* Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+
+C:\Users\Administrator\cts-springboot-validation-Exceptions>
+C:\Users\Administrator\cts-springboot-validation-Exceptions>minicube status
+'minicube' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Administrator\cts-springboot-validation-Exceptions>minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+C:\Users\Administrator\cts-springboot-validation-Exceptions>kubectl cluster info
+error: unknown command "cluster" for "kubectl"
+
+Did you mean this?
+        cluster-info
+
+C:\Users\Administrator\cts-springboot-validation-Exceptions>kubectl cluster-info
+Kubernetes control plane is running at https://127.0.0.1:57528
+CoreDNS is running at https://127.0.0.1:57528/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+C:\Users\Administrator\cts-springboot-validation-Exceptions>kubectl get node
+NAME       STATUS   ROLES           AGE     VERSION
+minikube   Ready    control-plane   5m39s   v1.34.0
+
+C:\Users\Administrator\cts-springboot-validation-Exceptions>minikube docker-env
+SET DOCKER_TLS_VERIFY=1
+SET DOCKER_HOST=tcp://127.0.0.1:57532
+SET DOCKER_CERT_PATH=C:\Users\Administrator\.minikube\certs
+SET MINIKUBE_ACTIVE_DOCKERD=minikube
+REM To point your shell to minikube's docker-daemon, run:
+REM @FOR /f "tokens=*" %i IN ('minikube -p minikube docker-env --shell cmd') DO @%i
+
+C:\Users\Administrator\cts-springboot-validation-Exceptions>
+
+
+
+
+
+PS C:\Users\Administrator\docker-devops-training-kyd> docker build -t csiddu14/springboot-kyd-k8s .
+[+] Building 132.8s (16/16) FINISHED                                                                                           docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                           0.3s
+ => => transferring dockerfile: 557B                                                                                                           0.2s
+ => [internal] load metadata for docker.io/library/eclipse-temurin:21-jre                                                                      5.4s
+ => [internal] load metadata for docker.io/library/maven:3.9.6-eclipse-temurin-21                                                              3.3s
+ => [auth] library/eclipse-temurin:pull token for registry-1.docker.io                                                                         0.0s
+ => [auth] library/maven:pull token for registry-1.docker.io                                                                                   0.0s
+ => [internal] load .dockerignore                                                                                                              0.1s 
+ => => transferring context: 2B                                                                                                                0.0s 
+ => [internal] load build context                                                                                                              0.4s 
+ => => transferring context: 1.31kB                                                                                                            0.1s
+ => [build 1/5] FROM docker.io/library/maven:3.9.6-eclipse-temurin-21@sha256:8d63d4c1902cb12d9e79a70671b18ebe26358cb592561af33ca1808f00d935cb  0.3s 
+ => => resolve docker.io/library/maven:3.9.6-eclipse-temurin-21@sha256:8d63d4c1902cb12d9e79a70671b18ebe26358cb592561af33ca1808f00d935cb        0.2s 
+ => [stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre@sha256:bbcd43c7120c41cc5c9fc844b4403e6865a6f911fec1624ff5dda6f9118cc115       33.4s 
+ => => resolve docker.io/library/eclipse-temurin:21-jre@sha256:bbcd43c7120c41cc5c9fc844b4403e6865a6f911fec1624ff5dda6f9118cc115                0.2s 
+ => => sha256:d8db6d83f4b1e909438cff1d916e4c634deba5e4c3b141c6d0d5cce163272729 158B / 158B                                                     0.8s 
+ => => sha256:8908794a351cbc23988c2d21157ab97f0e7f9caf3b6ca7652c35ae100381a897 52.98MB / 52.98MB                                              16.2s 
+ => => sha256:3ab3da5da257e46e9d6b1be6e6312cf99ab2fd30b3369ea1e6e8133c3ec67afc 16.97MB / 16.97MB                                               7.0s 
+ => => sha256:9fc3096c0eb2bbc9ac33b0cdb8552433f874659010096eb476cdd53f1aae60a3 0B / 2.28kB                                                   125.3s 
+ => => extracting sha256:3ab3da5da257e46e9d6b1be6e6312cf99ab2fd30b3369ea1e6e8133c3ec67afc                                                      6.8s
+ => => extracting sha256:8908794a351cbc23988c2d21157ab97f0e7f9caf3b6ca7652c35ae100381a897                                                     15.1s 
+ => => extracting sha256:d8db6d83f4b1e909438cff1d916e4c634deba5e4c3b141c6d0d5cce163272729                                                      0.5s 
+ => => extracting sha256:9fc3096c0eb2bbc9ac33b0cdb8552433f874659010096eb476cdd53f1aae60a3                                                      0.3s 
+ => CACHED [build 2/5] WORKDIR /app                                                                                                            0.0s 
+ => CACHED [build 3/5] COPY pom.xml .                                                                                                          0.0s 
+ => [build 4/5] COPY src ./src                                                                                                                 0.6s 
+ => [build 5/5] RUN mvn clean package -DskipTests                                                                                            106.7s 
+ => [stage-1 2/3] WORKDIR /app                                                                                                                 4.0s 
+ => [stage-1 3/3] COPY --from=build /app/target/*.jar app.jar                                                                                  1.0s 
+ => exporting to image                                                                                                                         7.2s 
+ => => exporting layers                                                                                                                        5.3s 
+ => => exporting manifest sha256:6d0f0461d8d4acb0ad3f7eb79966f66a93b2ff3a5a033c51a3d71932a1ea1a44                                              0.1s 
+ => => exporting config sha256:cd3d549a918b84103dce7e86bc78cef5323219c36d09f3c38415a87c8ec9e643                                                0.2s 
+ => => exporting attestation manifest sha256:e28e939834e1c47f5b9c5ea32877027dba29365a798169602a3cfa1256f86399                                  0.1s 
+ => => exporting manifest list sha256:230db8bc90a5ca6fa174b3a6aa1dbfdc451c1a47fc01fbd0eb38c25c3856909e                                         0.1s 
+ => => naming to docker.io/csiddu14/springboot-kyd-k8s:latest                                                                                  0.0s 
+ => => unpacking to docker.io/csiddu14/springboot-kyd-k8s:latest                                                                               1.1s 
+PS C:\Users\Administrator\docker-devops-training-kyd> docker images                                                                                 
+REPOSITORY                                          TAG       IMAGE ID       CREATED          SIZE
+csiddu14/springboot-kyd-k8s                         latest    230db8bc90a5   21 seconds ago   451MB
+docker-devops-3-tair-application-frontend           latest    ab50cc4a47d3   24 hours ago     2.68GB
+docker-devops-3-tair-application-backend            latest    e4dc19b409a5   24 hours ago     1.47GB
+csiddu14/react-app-expensive                        latest    3cde3f0371ff   26 hours ago     438MB
+docker-devops-training-compose-krd-springboot-app   latest    62efdd3898e5   43 hours ago     740MB
+csiddu14/docker-devops-training-kyd                 latest    103cadde2436   46 hours ago     451MB
+docker-devops-training-kyd                          latest    103cadde2436   46 hours ago     451MB
+mongo                                               latest    86835e8da0f9   12 days ago      1.24GB
+mysql                                               8         b306273d4d36   2 weeks ago      1.08GB
+gcr.io/k8s-minikube/kicbase                         v0.0.48   41454ef774d0   2 months ago     1.84GB
+gcr.io/k8s-minikube/kicbase                         <none>    7171c97a5162   2 months ago     1.84GB
+PS C:\Users\Administrator\docker-devops-training-kyd> docker login
+Authenticating with existing credentials... [Username: csiddu14]
+
+i Info → To login with a different account, run 'docker logout' followed by 'docker login'
+
+
+Login Succeeded
+PS C:\Users\Administrator\docker-devops-training-kyd> docker run -p 7000:7000 csiddu14/springboot-kyd-k8s
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2025-11-10T06:51:25.464Z  INFO 1 --- [Docker-demo] [           main] c.e.Docker_demo.DockerDemoApplication    : Starting DockerDemoApplication v0.0.1-SNAPSHOT using Java 21.0.9 with PID 1 (/app/app.jar started by root in /app)
+2025-11-10T06:51:25.476Z  INFO 1 --- [Docker-demo] [           main] c.e.Docker_demo.DockerDemoApplication    : No active profile set, falling back to 1 default profile: "default"
+2025-11-10T06:51:30.239Z  INFO 1 --- [Docker-demo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 7000 (http)
+2025-11-10T06:51:30.339Z  INFO 1 --- [Docker-demo] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-11-10T06:51:30.341Z  INFO 1 --- [Docker-demo] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-11-10T06:51:30.460Z  INFO 1 --- [Docker-demo] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-11-10T06:51:30.466Z  INFO 1 --- [Docker-demo] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4832 ms
+2025-11-10T06:51:32.970Z  INFO 1 --- [Docker-demo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 7000 (http) with context path '/'
+2025-11-10T06:51:33.006Z  INFO 1 --- [Docker-demo] [           main] c.e.Docker_demo.DockerDemoApplication    : Started DockerDemoApplication in 9.69 seconds (process running for 12.275)
+2025-11-10T06:52:08.810Z  INFO 1 --- [Docker-demo] [nio-7000-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-11-10T06:52:08.812Z  INFO 1 --- [Docker-demo] [nio-7000-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-11-10T06:52:08.824Z  INFO 1 --- [Docker-demo] [nio-7000-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 11 ms
+2025-11-10T06:52:11.104Z  INFO 1 --- [Docker-demo] [nio-7000-exec-9] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 949 ms
+2025-11-10T06:52:27.409Z  INFO 1 --- [Docker-demo] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-11-10T06:52:27.430Z  INFO 1 --- [Docker-demo] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+PS C:\Users\Administrator\docker-devops-training-kyd> docker push csiddu14/springboot-kyd-k8s
+Using default tag: latest
+The push refers to repository [docker.io/csiddu14/springboot-kyd-k8s]
+a2dbbfa5ebc8: Pushed 
+e69931f8ab8b: Pushed 
+7f972d1af2e4: Pushed 
+3ab3da5da257: Pushed 
+8908794a351c: Pushed 
+4b3ffd8ccb52: Mounted from csiddu14/docker-devops-training-kyd 
+d8db6d83f4b1: Pushed 
+9fc3096c0eb2: Pushed 
+latest: digest: sha256:230db8bc90a5ca6fa174b3a6aa1dbfdc451c1a47fc01fbd0eb38c25c3856909e size: 856
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl apply -f deployment.yaml
+deployment.apps/spring-boot-app created
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl apply -f service.yaml   
+service/spring-boot-service created
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl get deployment 
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+spring-boot-app   0/3     3            0           44s
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl describe deployment spring-boot-app
+Name:                   spring-boot-app
+Namespace:              default
+CreationTimestamp:      Mon, 10 Nov 2025 12:26:12 +0530
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=spring-boot-app
+Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=spring-boot-app
+  Containers:
+   spring-boot-container:
+    Image:      csiddu14/springboot-kyd-k8s:latest
+    Port:       7000/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:         250m
+      memory:      256Mi
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   spring-boot-app-575645b594 (3/3 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  2m39s  deployment-controller  Scaled up replica set spring-boot-app-575645b594 from 0 to 3
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl get deployment                     
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+spring-boot-app   3/3     3            3           3m33s
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl get pods
+NAME                               READY   STATUS    RESTARTS   AGE
+spring-boot-app-575645b594-42xbc   1/1     Running   0          5m24s
+spring-boot-app-575645b594-kn28z   1/1     Running   0          5m24s
+spring-boot-app-575645b594-n5spr   1/1     Running   0          5m24s
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl logs spring-boot-app-575645b594-42xb
+error: error from server (NotFound): pods "spring-boot-app-575645b594-42xb" not found in namespace "default"
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl logs spring-boot-app-575645b594-42xbc
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2025-11-10T06:58:15.625Z  INFO 1 --- [Docker-demo] [           main] c.e.Docker_demo.DockerDemoApplication    : Starting DockerDemoApplication v0.0.1-SNAPSHOT using Java 21.0.9 with PID 1 (/app/app.jar started by root in /app)
+2025-11-10T06:58:15.912Z  INFO 1 --- [Docker-demo] [           main] c.e.Docker_demo.DockerDemoApplication    : No active profile set, falling back to 1 default profile: "default"
+2025-11-10T06:58:59.708Z  INFO 1 --- [Docker-demo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 7000 (http)
+2025-11-10T06:59:00.039Z  INFO 1 --- [Docker-demo] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-11-10T06:59:00.109Z  INFO 1 --- [Docker-demo] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-11-10T06:59:02.397Z  INFO 1 --- [Docker-demo] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-11-10T06:59:02.412Z  INFO 1 --- [Docker-demo] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 44282 ms
+2025-11-10T06:59:32.299Z  INFO 1 --- [Docker-demo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 7000 (http) with context path '/'
+2025-11-10T06:59:32.511Z  INFO 1 --- [Docker-demo] [           main] c.e.Docker_demo.DockerDemoApplication    : Started DockerDemoApplication in 95.79 seconds (process running for 114.651)
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl get deployment
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+spring-boot-app   3/3     3            3           7m16s
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl expose deployment spring-boot-app --type=NodePort
+service/spring-boot-app exposed
+PS C:\Users\Administrator\docker-devops-training-kyd> kubectl get service                                      
+NAME                  TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+kubernetes            ClusterIP      10.96.0.1        <none>        443/TCP          43m
+spring-boot-app       NodePort       10.110.90.74     <none>        7000:32607/TCP   42s
+spring-boot-service   LoadBalancer   10.105.213.238   <pending>     80:32602/TCP     8m54s
+PS C:\Users\Administrator\docker-devops-training-kyd> minikube service spring-boot-app --url
+http://127.0.0.1:58132
+! Because you are using a Docker driver on windows, the terminal needs to be open to run it.
+PS C:\Users\Administrator\docker-devops-training-kyd> minikube dashboard
+* Enabling dashboard ...
+  - Using image docker.io/kubernetesui/dashboard:v2.7.0
+  - Using image docker.io/kubernetesui/metrics-scraper:v1.0.8
+* Some dashboard features require the metrics-server addon. To enable all features please run:
+
+        minikube addons enable metrics-server
+
+* Verifying dashboard health ...
+* Launching proxy ...
+* Verifying proxy health ...
+* Opening http://127.0.0.1:58177/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/ in your default browser...
+PS C:\Users\Administrator\docker-devops-training-kyd> 
